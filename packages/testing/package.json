@@ -60,7 +60,7 @@
   },
   "devDependencies": {
     "@gyral/core": "workspace:*",
-    "@valibot/to-json-schema": "1.8.0",
-    "vitest": "5.0.5"
+    "@valibot/to-json-schema": "1.8.1",
+    "vitest": "5.1.2"
   }
 }
