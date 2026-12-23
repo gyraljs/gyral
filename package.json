@@ -58,7 +58,7 @@
     "prettier": "3.10.2",
     "publint": "0.3.25",
     "stylelint": "17.16.0",
-    "stylelint-plugin-use-baseline": "1.4.8",
+    "stylelint-plugin-use-baseline": "1.5.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",
     "valibot": "1.6.0",
