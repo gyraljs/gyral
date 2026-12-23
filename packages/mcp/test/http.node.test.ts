@@ -3,7 +3,6 @@ import { once } from 'node:events';
 import { createServer as reserveServer, request } from 'node:http';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
-import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { buildCorpus } from '../scripts/build-corpus.mjs';
 import { parseLlmsFull } from '../src/docs.js';
@@ -43,7 +42,7 @@ beforeAll(async () => {
   const started = await start();
   app = started.running;
   url = started.endpoint;
-  await client.connect(new StreamableHTTPClientTransport(url) as Transport);
+  await client.connect(new StreamableHTTPClientTransport(url));
 }, 60_000);
 
 afterAll(async () => {

@@ -10,6 +10,6 @@ export default defineConfig({
     outDir: 'dist/client',
     emptyOutDir: true,
     manifest: true,
-    rollupOptions: { input: 'src/entry-client.ts' },
+    rolldownOptions: { input: 'src/entry-client.ts' },
   },
 });

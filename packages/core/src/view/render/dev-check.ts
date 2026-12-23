@@ -19,7 +19,7 @@ import {
   textOf,
   TITLE,
   truthy,
-  type AttrPart,
+  AttrPart,
   type Part,
 } from './attr-parts.js';
 import { ChildPart, EMPTY, INSTANCE, ITEMS, LIST, RAW, TEXT } from './child-part.js';
@@ -132,7 +132,8 @@ export function sameChild(part: ChildPart, value: unknown): boolean {
 
 function samePart(p: Part, values: readonly unknown[]): boolean {
   if (p instanceof ChildPart) return sameChild(p, values[p.at]);
-  const part = p as AttrPart;
+  if (!(p instanceof AttrPart)) return false;
+  const part = p;
   const v = values[part.at];
   switch (part.kind) {
     case MULTI:

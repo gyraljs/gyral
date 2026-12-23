@@ -127,7 +127,7 @@ export const Grid = define<State, Msg>()('gy-workload-grid', {
               data-cell=${cell}
               tabindex=${cell === s.cell ? 0 : -1}
               aria-pressed=${cell === s.cell}
-              aria-label=${`Row ${String(Math.floor(cell / 5) + 1)}, column ${String((cell % 5) + 1)}`}
+              aria-label=${`${String(cell + 1)}, row ${String(Math.floor(cell / 5) + 1)}, column ${String((cell % 5) + 1)}`}
               data-intent=${i.Choose}
               data-intent-keydown=${i.Key}
               data-intent-keyup=${i.Key}

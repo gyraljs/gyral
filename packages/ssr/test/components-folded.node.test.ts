@@ -65,7 +65,7 @@ async function buildApp(
       outDir: dist,
       emptyOutDir: true,
       minify: false,
-      rollupOptions: { input: { main: join(root, entry) } },
+      rolldownOptions: { input: { main: join(root, entry) } },
     },
   });
   return JSON.parse(readFileSync(join(dist, '.vite', 'gyral-components.json'), 'utf8')) as {

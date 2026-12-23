@@ -12,8 +12,8 @@
     "@gyral/core": "workspace:*",
     "@gyral/http": "workspace:*",
     "@gyral/ssr": "workspace:*",
-    "hono": "4.13.13",
-    "valibot": "1.5.0"
+    "hono": "4.13.24",
+    "valibot": "1.6.0"
   },
   "devDependencies": {
     "@gyral/testing": "workspace:*",
