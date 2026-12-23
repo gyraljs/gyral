@@ -463,6 +463,15 @@ every lockfile entry resolves from `registry.npmjs.org` with SHA-512 integrity, 
 0.3.10 (run 41233462620), passes: gyral-rs 0.8.0 builds, renders and serves 0.3.10 with no gyral-rs
 release, and its Chromium and WebKit suites pass (ADR 0034).
 
+Recorded 0.3.11 candidate checks (2026-12-23, gyral-178): a maintenance release with newer
+dependencies in `@gyral/codemod`, `@gyral/mcp` and `@gyral/testing`, and no behavior changes.
+`pnpm check` passes on Node 24.24.0 (363 test files, 2414 tests, one skipped; 21 bundles within
+budget), and so do `pnpm smoke:prod` and `pnpm rust-compat` (the gyral-rs 0.8.0 release binary,
+protocol 1). `verify:install` passes with ten tarballs, no extra peers and no Lit package. Both
+`verify:create` templates typecheck, build and pass their tests on Vite 8.4 (basic 22.1 KiB JS,
+8.4 KiB gzip; SSR 35.1 KiB JS, 14.3 KiB gzip). The `@gyral/mcp` docs snapshot comes from the
+gyral.dev `release/0.3.11-docs` build (`5061b6a`); its API pages are unchanged.
+
 Recorded 0.3.10 follow-ups (2026-10-31): the MCP image was built from `76b8ac3` with
 `--released-corpus 0.3.10` on the pinned `node:24.22.1-trixie-slim` (corpus `f0ecd3fd…`); it passed
 `verify-mcp-proxy.mjs` and `verify-mcp-traefik.mjs` and was pushed as

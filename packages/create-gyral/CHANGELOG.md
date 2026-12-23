@@ -1,5 +1,9 @@
 # create-gyral
 
+## 0.3.11
+
+No changes in this release.
+
 ## 0.3.10
 
 No changes in this release.

@@ -1,5 +1,11 @@
 # @gyral/router
 
+## 0.3.11
+
+### Patch Changes
+
+- @gyral/core@0.3.11
+
 ## 0.3.10
 
 ### Patch Changes

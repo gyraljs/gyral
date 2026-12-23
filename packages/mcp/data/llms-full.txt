@@ -1,4 +1,4 @@
-# Gyral 0.3.10: complete documentation
+# Gyral 0.3.11: complete documentation
 
 > Gyral is a small framework for web components: intents in, a pure update, a pure view out. Server rendering, forms, routing and testing built in.
 
@@ -263,7 +263,7 @@ rendering, hydration and virtual time. See [Testing](https://gyral.dev/docs/test
 - Working with a coding agent? Connect it to Gyral's MCP server and skill:
   [Use Gyral with coding agents](https://gyral.dev/docs/coding-agents/).
 - Upgrading an existing app? [Versioning and stability](https://gyral.dev/docs/versioning/) explains how to move
-  to 0.3.10 safely.
+  to 0.3.11 safely.
 
 ---
 
@@ -276,7 +276,7 @@ Source: https://gyral.dev/docs/recipes/
 Each recipe is a whole component in one file, with its tests. They need only `@gyral/core`,
 plus `@gyral/testing` and Vitest for the tests, so they work in a new `basic` app from
 [create-gyral](https://gyral.dev/docs/getting-started/#create-a-project). Every recipe compiles against Gyral
-0.3.10, and the site tests each one in a browser when it builds.
+0.3.11, and the site tests each one in a browser when it builds.
 
 ## A todo list with filters
 
@@ -875,7 +875,7 @@ Any other client that speaks Streamable HTTP: add a server with the URL
 The hosted server has every tool except `check_snippet`, which needs your project's
 TypeScript and packages. It can run an older `@gyral/mcp` than the latest release; its
 `initialize` response and `https://mcp.gyral.dev/healthz` report the version it serves. This
-page describes the tools as `@gyral/mcp` 0.3.10 provides them.
+page describes the tools as `@gyral/mcp` 0.3.11 provides them.
 
 ## The local MCP server
 
@@ -963,7 +963,7 @@ GYRAL_MCP_PUBLIC_ORIGIN=http://127.0.0.1:3000 npx -y @gyral/mcp http
 
 It is configured by environment variables only; `gyral-mcp http --help` lists them. Put it
 behind TLS, and pin the package version you deploy. The
-[package README](https://github.com/gyraljs/gyral/blob/v0.3.10/packages/mcp/README.md#public-hosting)
+[package README](https://github.com/gyraljs/gyral/blob/v0.3.11/packages/mcp/README.md#public-hosting)
 has the details.
 
 ## The agent skill
@@ -988,8 +988,8 @@ write it. Run it from the app's directory, with the version of `@gyral/core` the
 installed:
 
 ```sh
-npx @gyral/mcp@0.3.10 skill           # write the skill into the project
-npx @gyral/mcp@0.3.10 skill --check   # in CI: fail when a copy differs
+npx @gyral/mcp@0.3.11 skill           # write the skill into the project
+npx @gyral/mcp@0.3.11 skill --check   # in CI: fail when a copy differs
 ```
 
 `skill` writes `SKILL.md` and its references to `.claude/skills/gyral`, and to
@@ -1000,7 +1000,7 @@ when it doesn't. With `--check` it writes nothing and exits 1 when a copy differ
 catches a skill left behind by an upgrade.
 
 Each copy gets a `VERSION` file naming its release and the source it came from
-(`https://github.com/gyraljs/gyral/tree/v0.3.10/skills/gyral`), which `--check` compares like the
+(`https://github.com/gyraljs/gyral/tree/v0.3.11/skills/gyral`), which `--check` compares like the
 skill's other files, so a vendored copy needs no note of its own saying which release it is.
 `skill` removes files the skill doesn't ship, except the ones an owner keeps at the top of a copy:
 `LICENSE` (or `LICENCE`), `NOTICE`, `COPYING`, `PINNED` and `SOURCE` (or `SOURCES`), with any
@@ -1008,7 +1008,7 @@ extension or suffix (`NOTICE.txt`, `SOURCE-gyral.md`). Those are never compared.
 MIT-licensed, so a vendored copy carries Gyral's `LICENSE` and `NOTICE`.
 
 Other agents: copy
-[`skills/gyral/`](https://github.com/gyraljs/gyral/tree/v0.3.10/skills/gyral) into the agent's
+[`skills/gyral/`](https://github.com/gyraljs/gyral/tree/v0.3.11/skills/gyral) into the agent's
 skills or rules folder, or point it at `SKILL.md`.
 
 ## Docs for agents
@@ -1249,10 +1249,10 @@ export const SeatPicker = define<Stateless, never, PropsOf<typeof props>>()('my-
   `schemas.seat`) or an inline function, so the schema's code can leave the bundle. A call
   written in place, such as `prop.value(v.array(Seat))`, stays, because evaluating it could have
   effects. `prop.json` keeps its check: attributes are always parsed.
-- **Whether the schema really leaves is up to the bundler.** Vite 8.3 (Rolldown) keeps schema
-  code in a lazily loaded chunk once the schema library sits in a chunk shared with the entry,
-  even when its builders are marked free of side effects. So the saving shows in single-chunk
-  builds, and for schemas whose library isn't shared across chunks.
+- **Whether the schema really leaves is up to the bundler.** Vite 8.3 and 8.4 (Rolldown) keep
+  schema code in a lazily loaded chunk once the schema library sits in a chunk shared with the
+  entry, even when its builders are marked free of side effects. So the saving shows in
+  single-chunk builds, and for schemas whose library isn't shared across chunks.
 - **`null` for an explicit "nobody".** A `default` replaces only `undefined`: setting a prop to
   `undefined`, or removing its attribute, brings the default back. Make the schema nullable and
   pass `.holder=${null}` (or the attribute `holder="null"` with `prop.json`).
@@ -6518,7 +6518,7 @@ export const staticPaths = (): string[] =>
 
 `RenderMode` names them the way the rest of the ecosystem does: `ssg` (static), `ssr` (per
 request) and `csr` (client). Gyral's
-[isomorphic example](https://github.com/gyraljs/gyral/tree/v0.3.10/examples/isomorphic) uses
+[isomorphic example](https://github.com/gyraljs/gyral/tree/v0.3.11/examples/isomorphic) uses
 exactly this table.
 
 ## Client-only builds
@@ -6540,11 +6540,11 @@ With `clientOnly: true` the browser bundle carries no hydration code: no seed re
 hydration chunk, and when your app has no other `import()`, Vite's preload helper goes too. The
 fallback for [invoker commands](https://gyral.dev/docs/intent/#invoker-commands) stays only when a module may make
 a component listen for `command` intents ([what the build reads](#what-the-build-reads)).
-Measured on Gyral's examples (gzip, 0.3.10):
+Measured on Gyral's examples (gzip, 0.3.11):
 
 | App         | Default: first load | Default: all chunks | `clientOnly: true` |
 | ----------- | ------------------- | ------------------- | ------------------ |
-| hello-world | 9.70 KiB            | 12.15 KiB           | 8.60 KiB           |
+| hello-world | 9.75 KiB            | 12.19 KiB           | 8.60 KiB           |
 
 "First load" is what a page downloads before any lazy `import()`; in these examples a
 client-only build has nothing lazy left, so its first load is all of it.
@@ -7153,7 +7153,7 @@ export default defineConfig({
     outDir: 'dist',
     emptyOutDir: true,
     manifest: true, // clientAssetsFromManifest reads it
-    rollupOptions: { input: 'src/entry-client.ts' },
+    rolldownOptions: { input: 'src/entry-client.ts' },
   },
 });
 ```
@@ -7644,7 +7644,7 @@ How far each one is tested today:
 
 Run the networked `pnpm verify:platforms` in the framework repository to reproduce the Deno
 and workerd checks. The
-[spike report](https://github.com/gyraljs/gyral/blob/v0.3.10/docs/references/platform-spikes-2026-10-11.md)
+[spike report](https://github.com/gyraljs/gyral/blob/v0.3.11/docs/references/platform-spikes-2026-10-11.md)
 describes the tested boundary.
 
 ## Cache headers
@@ -8950,7 +8950,7 @@ These checks run in real Chromium with `pnpm verify:platforms` in the framework 
 install pinned host
 packages in a temporary directory, leaving Gyral's runtime dependency graph unchanged. They cover
 client mounts, not each host's SSR/hydration integration. The [spike
-report](https://github.com/gyraljs/gyral/blob/v0.3.10/docs/references/platform-spikes-2026-10-11.md)
+report](https://github.com/gyraljs/gyral/blob/v0.3.11/docs/references/platform-spikes-2026-10-11.md)
 records the results, fixtures and limits.
 
 ## Server rendering in another framework
@@ -9307,7 +9307,7 @@ not replace a visible label.
 A label and its control must share the relevant tree. A page's `label for` cannot simply
 point at an input hidden in another component's shadow root. Put the label inside the
 component, or use a deliberate naming contract that copies the external label into its
-accessible name. The skill's [view recipes](https://github.com/gyraljs/gyral/blob/v0.3.10/skills/gyral/references/view.md#naming-a-components-form-from-the-page)
+accessible name. The skill's [view recipes](https://github.com/gyraljs/gyral/blob/v0.3.11/skills/gyral/references/view.md#naming-a-components-form-from-the-page)
 include naming a component's form from the page; the recipe is application code, not a Gyral
 export.
 
@@ -9473,7 +9473,7 @@ Source: https://gyral.dev/docs/packages/
 
 Gyral is a set of small packages under the `@gyral` scope on npm, plus `create-gyral`, which
 sets up a new app. Every app needs `@gyral/core`; add the others when you need them. All ten
-packages are released together with the same version number (0.3.10), are ES modules with
+packages are released together with the same version number (0.3.11), are ES modules with
 TypeScript types, and are published from GitHub Actions with
 [npm provenance](https://docs.npmjs.com/generating-provenance-statements).
 
@@ -9671,14 +9671,14 @@ version you develop against:
 
 ```json
 {
-  "peerDependencies": { "@gyral/core": "^0.3.10" },
-  "devDependencies": { "@gyral/core": "0.3.10" }
+  "peerDependencies": { "@gyral/core": "^0.3.11" },
+  "devDependencies": { "@gyral/core": "0.3.11" }
 }
 ```
 
 - **A peer, never a dependency.** A dependency pinned to one version installs a second core
   whenever the app has another one ([G0015](https://gyral.dev/errors/#G0015)); a peer uses the app's.
-- **A caret range**: `^0.3.10` is 0.3.10 up to, but not including, 0.4.0. Its lower bound is the
+- **A caret range**: `^0.3.11` is 0.3.11 up to, but not including, 0.4.0. Its lower bound is the
   oldest core you test against. Gyral's own packages pin core exactly because they use its
   internals; a library uses the public API, so any core in the range works. Other Gyral packages
   the library imports, such as `@gyral/http`, are caret peers too.
@@ -9690,8 +9690,12 @@ version you develop against:
   app's build compiles every template it bundles, `node_modules` included, and reads every
   installed package that lists `@gyral/core`, as a peer too, for the features its components
   use ([what the build reads](https://gyral.dev/docs/rendering-modes/#what-the-build-reads)).
+- **List the modules that define components** in `sideEffects`, for example
+  `"sideEffects": ["./dist/components/*.js"]`, or leave the field out. `define()` registers its
+  element when its module runs. With `"sideEffects": false`, bundlers drop a module that is
+  imported only for that (`import './card.js'`), and the element never exists.
 - **Test against the range**: run the library's tests with the lowest core its range allows and
-  with the newest. `npx @gyral/mcp@0.3.10 skill --check` in its CI keeps the
+  with the newest. `npx @gyral/mcp@0.3.11 skill --check` in its CI keeps the
   [agent skill](https://gyral.dev/docs/coding-agents/#the-agent-skill) it carries on the version it develops
   against.
 
@@ -9705,14 +9709,14 @@ cancellation, concurrency lanes and retries.
 Apps ship only the features they use. `each`, `raw`, hooks, commands, stores and the prop builders
 register themselves when your code first calls them, so an app that never calls one doesn't
 bundle it, and the hydration code is a separate chunk that only server-rendered pages fetch.
-Measured on Gyral's examples at 0.3.10 (KiB gzip, production builds with `gyral()`):
+Measured on Gyral's examples at 0.3.11 (KiB gzip, production builds with `gyral()`):
 
 | App                      | First load | All chunks |
 | ------------------------ | ---------- | ---------- |
-| hello-world              | 9.7        | 12.2       |
+| hello-world              | 9.8        | 12.2       |
 | hello-world, client-only | 8.6        | 8.6        |
-| isomorphic (SSR)         | 15.6       | 18.7       |
-| no-js-first (SSR, forms) | 20.0       | 20.1       |
+| isomorphic (SSR)         | 15.6       | 18.6       |
+| no-js-first (SSR, forms) | 20.1       | 20.2       |
 
 "First load" is the entry chunk and what it imports statically: what a page downloads before any
 lazy `import()`. The no-js-first example loads its components
@@ -9836,7 +9840,7 @@ or workers, such as the absence of animation frames, remain even as browser supp
 ## Removal dates
 
 These dates follow the `web-features` 3.35.0 snapshot in
-[ADR 0003](https://github.com/gyraljs/gyral/blob/v0.3.10/docs/design-docs/0003-browser-baseline.md),
+[ADR 0003](https://github.com/gyraljs/gyral/blob/v0.3.11/docs/design-docs/0003-browser-baseline.md),
 adding 30 months to newly available. They are scheduled review points, not claims that the
 fallback has already been removed:
 
@@ -9854,7 +9858,7 @@ fallback has already been removed:
 | Trusted Types             | 2028-08-24            |
 
 `moveBefore()` and `requestIdleCallback()` have no Baseline removal date in that snapshot.
-The [native-first audit](https://github.com/gyraljs/gyral/blob/v0.3.10/docs/references/native-first-audit-2026-10-11.md)
+The [native-first audit](https://github.com/gyraljs/gyral/blob/v0.3.11/docs/references/native-first-audit-2026-10-11.md)
 records why cancellable and virtual-time timers remain useful even when native timeout
 signals become widely available.
 
@@ -9888,8 +9892,8 @@ interchangeable dependency update.
 Use documented public package entries. Entries containing `/internal` are for Gyral's own
 packages and have no stability promise. A symbol being technically exported does not make
 an internal entry an application API. The
-[export inventory](https://github.com/gyraljs/gyral/blob/v0.3.10/docs/references/public-api-0.3.1.md)
-records the public boundary of 0.3.10: every entry and what it exports.
+[export inventory](https://github.com/gyraljs/gyral/blob/v0.3.11/docs/references/public-api-0.3.1.md)
+records the public boundary of 0.3.11: every entry and what it exports.
 
 The `@gyral/*` packages and `create-gyral` release together at a shared version: keep every
 `@gyral/*` package your app installs on that one version. Gyral's packages take `@gyral/core` as a
@@ -9900,7 +9904,7 @@ of core throws [G0016](https://gyral.dev/errors/#G0016) in development. The
 
 ## Releases
 
-These guides describe **0.3.10**, the `latest` version on npm. Every package is published
+These guides describe **0.3.11**, the `latest` version on npm. Every package is published
 from GitHub Actions with npm provenance; install from the registry. Today npm has releases
 only, under the `latest` tag.
 
@@ -9909,7 +9913,7 @@ Deploy server output and client assets from the same build: stale HTML with new 
 templates can cause hydration mismatches. Versioned hashed assets help keep that agreement.
 
 Breaking changes wait for a new minor version, and that release gets an upgrade guide in these
-docs. On an older 0.3.x release? Install 0.3.10 and read the
+docs. On an older 0.3.x release? Install 0.3.11 and read the
 [core changelog](https://github.com/gyraljs/gyral/blob/main/packages/core/CHANGELOG.md).
 
 ## Upgrade with evidence
@@ -9944,7 +9948,7 @@ docs. On an older 0.3.x release? Install 0.3.10 and read the
    your pages, check that your `gyral-rs` release accepts the target
    ([Rust servers](https://gyral.dev/docs/rust-servers/#embedded-rendering-with-gyral-rs)).
 7. Update the agent skill your project carries:
-   `npx @gyral/mcp@0.3.10 skill` ([coding agents](https://gyral.dev/docs/coding-agents/#the-agent-skill)).
+   `npx @gyral/mcp@0.3.11 skill` ([coding agents](https://gyral.dev/docs/coding-agents/#the-agent-skill)).
 
 The generated [API reference](https://gyral.dev/docs/api/) describes the packages installed for this site's
 build. Consult the changelog for the exact version your app runs:
@@ -9971,7 +9975,7 @@ Gyral G0010 my-cart Add https://gyral.dev/errors/#G0010
 
 Read that one as: `<my-cart>` has no update for the message `Add`. Find the code below; its message shows where each argument goes. For the full sentence, reproduce the problem in development (the dev server, tests, a Vite build with `--mode development`, or another bundler with the `development` condition). A hydration mismatch keeps its own sentence in production and ends with its code and link.
 
-The codes and messages are read from `@gyral/core` 0.3.10, the version this site is built with; codes are never reused.
+The codes and messages are read from `@gyral/core` 0.3.11, the version this site is built with; codes are never reused.
 
 ## Components
 
@@ -16024,7 +16028,7 @@ Source: https://gyral.dev/docs/principles/
 
 These are the beliefs Gyral is built on. Each one explains a decision you'll meet in the API.
 The full reasoning lives in the decision records in
-[Gyral's repository](https://github.com/gyraljs/gyral/tree/v0.3.10/docs/design-docs).
+[Gyral's repository](https://github.com/gyraljs/gyral/tree/v0.3.11/docs/design-docs).
 
 ## The platform is the framework
 
