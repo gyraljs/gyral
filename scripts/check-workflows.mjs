@@ -10,6 +10,7 @@ const errors = readdirSync(dir)
     checkReleaseAge(
       readFileSync('pnpm-workspace.yaml', 'utf8'),
       readFileSync('.github/dependabot.yml', 'utf8'),
+      readFileSync('deploy/mcp/Dockerfile', 'utf8'),
     ),
   );
 

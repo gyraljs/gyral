@@ -13,7 +13,8 @@ LABEL org.opencontainers.image.source="https://github.com/gyraljs/gyral" \
     dev.gyral.corpus.version="${CORPUS_VERSION}" \
     dev.gyral.corpus.sha256="${CORPUS_SHA256}"
 COPY gyral-mcp.tgz /tmp/gyral-mcp.tgz
-RUN npm install --global --omit=dev --ignore-scripts /tmp/gyral-mcp.tgz \
+# npm doesn't read pnpm's lockfile or its release age, so the two-week rule is set here (days).
+RUN npm install --global --omit=dev --ignore-scripts --min-release-age=14 /tmp/gyral-mcp.tgz \
     && rm /tmp/gyral-mcp.tgz
 ENV NODE_ENV=production GYRAL_MCP_BIND=0.0.0.0 PORT=3000
 USER node
