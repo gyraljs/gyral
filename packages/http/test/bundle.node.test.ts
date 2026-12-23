@@ -23,7 +23,7 @@ async function bundle(source: string): Promise<string> {
       mode: 'production',
       build: {
         write: false,
-        rollupOptions: { input: join(root, 'main.ts'), preserveEntrySignatures: 'strict' },
+        rolldownOptions: { input: join(root, 'main.ts'), preserveEntrySignatures: 'strict' },
       },
     })) as Rolldown.RolldownOutput | Rolldown.RolldownOutput[];
     const outputs = Array.isArray(output) ? output : [output];

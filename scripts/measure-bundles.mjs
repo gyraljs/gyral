@@ -70,7 +70,7 @@ async function bundleBytes(root, entry, conditions, presetOptions = {}) {
       write: false,
       minify: true,
       modulePreload: false,
-      rollupOptions: entry === COMPONENTS ? {} : { input: entry },
+      rolldownOptions: entry === COMPONENTS ? {} : { input: entry },
     },
   });
   const outputs = Array.isArray(output) ? output : [output];

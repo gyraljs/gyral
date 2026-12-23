@@ -125,7 +125,7 @@ describe('a real Vite build with CSS', () => {
       build: {
         outDir: join(dist, 'client'),
         manifest: true,
-        rollupOptions: { input: join(root, 'entry.js') },
+        rolldownOptions: { input: join(root, 'entry.js') },
       },
     });
     const assets = await clientAssetsFromManifest(

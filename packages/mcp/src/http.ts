@@ -2,7 +2,6 @@
 import { createHash } from 'node:crypto';
 import { createServer as nodeServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
-import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';
 import { createServer } from './server.js';
 import type { Corpus } from './types.js';
 
@@ -167,9 +166,7 @@ export function createHttpServer(corpus: Corpus, options: HttpOptions) {
         });
         return;
       }
-      // SDK v1 getters include undefined while Transport's optional fields don't under
-      // exactOptionalPropertyTypes. This is the SDK's own conforming transport.
-      await mcp.connect(transport as Transport);
+      await mcp.connect(transport);
       await transport.handleRequest(req, res, parsed);
     } finally {
       if (res.writableEnded || res.destroyed) dispose();

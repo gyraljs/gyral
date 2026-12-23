@@ -96,3 +96,33 @@ that tag's newest rebuild. Docker Official Images rebuild a tag whenever its Deb
 security updates, so an old digest would keep fixes out. Two images take Node 24.22.1 early as a
 security exception, because they serve HTTP to the public: gyral-shop's and the MCP server's
 (CVE-2026-111497 and the HTTP agent and TLS fixes); the exception ends on 2026-11-03.
+
+## Addendum: the December update (gyral-ia9, 2026-12-23)
+
+Two weeks old meant published by 2026-12-09. `pnpm audit` went from 23 advisories to one, a low
+one in Hono that concerns AWS Lambda only (fixed in 4.13.26, two weeks old on 2026-12-26).
+
+- **Published packages:** `@babel/parser` and `@babel/types` 8.1.6 and magic-string 1.4.5
+  (`@gyral/codemod`), `@modelcontextprotocol/sdk` 1.32.2 (`@gyral/mcp`) and
+  `@sinonjs/fake-timers` 15.5.0 (`@gyral/testing`), with a changeset.
+- **Toolchain:** pnpm 12.28.0; Node 24.24.0 and 26.15.0 in CI; pnpm/action-setup v6.1.1 and
+  setup-node v7.2.0. The MCP image moves to Node 24.24.0, which ends 24.22.1's exception.
+- **Everything else** moved to its newest eligible version, except the versions held below.
+- **Lint:** the new typescript-eslint and Vite types reject `rollupOptions` (now
+  `rolldownOptions`), two casts in `@gyral/mcp` that the SDK made unnecessary, and a cast to
+  `AttrPart` in core's development checks (now an `instanceof`).
+- **Size:** Vite's preload helper now removes its event listeners, about 27 B gzip in every app.
+  routing-view's initial budget goes from 14.7 to 14.8 KiB (owner's approval, 2026-12-23).
+- **`pnpm ui:check`** already failed before this update: workload-lab's grid buttons show a
+  number their accessible name left out (axe `label-content-name-mismatch`). It now starts with
+  the number.
+
+**Held back:**
+
+- **Vite 8.4** (8.3.8 instead, which has the security fixes). Its Rolldown 1.4 adds about 80 B
+  gzip per example, over five size budgets. It also honours `sideEffects: false` for a bare
+  import, which one `@gyral/ssr` test fixture inherits by accident. Apps are not affected.
+- **stylelint-plugin-use-baseline 1.4.9 and 1.5.0** (1.4.8 instead). Their data makes
+  `light-dark()`, `text-wrap: balance` and custom states widely available, so 16 `@supports`
+  guards in the examples fail the lint. Remove the guards with that update (gyral-m56.4).
+- **Majors, each a change of its own:** TypeScript 7 (gyral-k2r), Hono 5 and stylelint 18.

@@ -1,9 +1,7 @@
 # Node 24 on Debian trixie, pinned by its multi-arch index digest: a Node patch release at least
-# two weeks old, the tag's newest rebuild (docs/design-docs/0032-dependency-updates.md). Security
-# exception (owner, 2026-10-29): 24.22.1, released 2026-10-20, fixes CVE-2026-111497 (Brotli
-# decoder overflow) and HTTP agent and TLS flaws, and this server is public, so it came in early.
-# The exception ends on 2026-11-03. `--build-arg NODE_IMAGE=...` overrides it for one build.
-ARG NODE_IMAGE=node:24.22.1-trixie-slim@sha256:89c5244bc22a9bc3287d89ebc7e49b9cb5bb84cd40e6175ac3421d5a9f68b95a
+# two weeks old, the tag's newest rebuild (docs/design-docs/0032-dependency-updates.md).
+# `--build-arg NODE_IMAGE=...` overrides it for one build.
+ARG NODE_IMAGE=node:24.24.0-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6
 FROM ${NODE_IMAGE}
 ARG SOURCE_REVISION=development
 ARG CORPUS_VERSION=development
