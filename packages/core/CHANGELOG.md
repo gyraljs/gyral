@@ -1,5 +1,13 @@
 # @gyral/core
 
+## 0.3.11
+
+0.3.11 is a maintenance release: nothing to change in your code, and `@gyral/core` behaves as in
+0.3.10. `@gyral/codemod`, `@gyral/mcp` and `@gyral/testing` move to newer dependencies (each
+changelog lists them). The documentation in `@gyral/mcp` has a new rule for component libraries:
+[list the modules that define components](https://gyral.dev/docs/packages/#publishing-a-component-library)
+in `sideEffects`, or bundlers can drop them.
+
 ## 0.3.10
 
 0.3.10 fixes what migrating the apps to 0.3.9 found and adds the versioned SSR protocol (epic
