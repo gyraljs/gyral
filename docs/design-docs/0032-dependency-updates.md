@@ -18,7 +18,9 @@ pnpm, Rust).
   in `pnpm-workspace.yaml`. A range resolves to the newest version that is old enough.
 - **Dependabot** waits the same two weeks: `cooldown: default-days: 14` on every
   `package-ecosystem`. Majors still arrive as their own pull requests.
-- **`pnpm invariants`** fails here if either setting goes missing or drops below two weeks
+- **The MCP image** installs with npm, which reads neither pnpm's lockfile nor its setting, so
+  `deploy/mcp/Dockerfile` passes `--min-release-age=14` (days; gyral-lpr).
+- **`pnpm invariants`** fails here if any of these goes missing or drops below two weeks
   (`scripts/check-workflows.mjs`).
 - **Cargo** has no age gate. gyral-rs checks crates.io publish dates before a lockfile refresh
   and records dated advisory ignores while a fix ages (its `docs/security.md`).
@@ -111,17 +113,18 @@ one in Hono that concerns AWS Lambda only (fixed in 4.13.26, two weeks old on 20
 - **Lint:** the new typescript-eslint and Vite types reject `rollupOptions` (now
   `rolldownOptions`), two casts in `@gyral/mcp` that the SDK made unnecessary, and a cast to
   `AttrPart` in core's development checks (now an `instanceof`).
-- **Size:** Vite's preload helper now removes its event listeners, about 27 B gzip in every app.
-  routing-view's initial budget goes from 14.7 to 14.8 KiB (owner's approval, 2026-12-23).
+- **Size:** Vite's preload helper now removes its event listeners: 20 to 28 B gzip in the five
+  examples that load code with `import()`, nothing in the other fifteen. routing-view's initial
+  budget goes from 14.7 to 14.8 KiB (owner's approval, 2026-12-23).
 - **`pnpm ui:check`** already failed before this update: workload-lab's grid buttons show a
   number their accessible name left out (axe `label-content-name-mismatch`). It now starts with
   the number.
 
 **Held back:**
 
-- **Vite 8.4** (8.3.8 instead, which has the security fixes). Its Rolldown 1.4 adds about 80 B
-  gzip per example, over five size budgets. It also honours `sideEffects: false` for a bare
-  import, which one `@gyral/ssr` test fixture inherits by accident. Apps are not affected.
+- **Vite 8.4** (8.3.8 instead, which has the security fixes). Its Rolldown 1.4 adds 50 to 68 B
+  gzip to four examples, over four size budgets, and splits shared code into other chunks, which
+  one `@gyral/ssr` test depended on. Apps are not affected.
 - **stylelint-plugin-use-baseline 1.4.9 and 1.5.0** (1.4.8 instead). Their data makes
   `light-dark()`, `text-wrap: balance` and custom states widely available, so 16 `@supports`
   guards in the examples fail the lint. Remove the guards with that update (gyral-m56.4).

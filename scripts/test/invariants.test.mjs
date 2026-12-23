@@ -171,14 +171,19 @@ describe('checkReleaseAge', () => {
     'version: 2\nupdates:\n' +
     '  - package-ecosystem: npm\n    cooldown:\n      default-days: 14\n' +
     '  - package-ecosystem: github-actions\n    cooldown:\n      default-days: 14\n';
+  const dockerfile =
+    'FROM node\n# npm install needs an age\n' +
+    'RUN npm install --global --min-release-age=14 /tmp/a.tgz \\\n    && rm /tmp/a.tgz\n';
 
-  it('accepts two weeks in pnpm and every Dependabot ecosystem', () => {
-    expect(checkReleaseAge(workspace, dependabot)).toEqual([]);
+  it('accepts two weeks in pnpm, every Dependabot ecosystem and the MCP image', () => {
+    expect(checkReleaseAge(workspace, dependabot, dockerfile)).toEqual([]);
   });
 
   it('rejects a missing or shorter pnpm age', () => {
-    expect(checkReleaseAge('packages: []\n', dependabot)).toHaveLength(1);
-    expect(checkReleaseAge(workspace.replace('20160', '1440'), dependabot)).toHaveLength(1);
+    expect(checkReleaseAge('packages: []\n', dependabot, dockerfile)).toHaveLength(1);
+    expect(
+      checkReleaseAge(workspace.replace('20160', '1440'), dependabot, dockerfile),
+    ).toHaveLength(1);
   });
 
   it('names each ecosystem without a two-week cooldown', () => {
@@ -188,10 +193,24 @@ describe('checkReleaseAge', () => {
         '    cooldown:\n      default-days: 14\n  - package-ecosystem: g',
         '  - package-ecosystem: g',
       ),
+      dockerfile,
     );
     expect(errors).toHaveLength(1);
     expect(errors[0]).toContain('"npm"');
-    expect(checkReleaseAge(workspace, dependabot.replace(/14/g, '3'))).toHaveLength(2);
+    expect(checkReleaseAge(workspace, dependabot.replace(/14/g, '3'), dockerfile)).toHaveLength(2);
+  });
+
+  it('rejects an image install without the age, or with a shorter one', () => {
+    const errors = checkReleaseAge(
+      workspace,
+      dependabot,
+      dockerfile.replace(' --min-release-age=14', ''),
+    );
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain('npm install --global /tmp/a.tgz');
+    expect(checkReleaseAge(workspace, dependabot, dockerfile.replace('=14', '=3'))).toHaveLength(1);
+    const second = `${dockerfile}RUN npm ci\n`;
+    expect(checkReleaseAge(workspace, dependabot, second)).toHaveLength(1);
   });
 
   it('holds for this repository', () => {
@@ -199,6 +218,7 @@ describe('checkReleaseAge', () => {
       checkReleaseAge(
         readFileSync('pnpm-workspace.yaml', 'utf8'),
         readFileSync('.github/dependabot.yml', 'utf8'),
+        readFileSync('deploy/mcp/Dockerfile', 'utf8'),
       ),
     ).toEqual([]);
   });

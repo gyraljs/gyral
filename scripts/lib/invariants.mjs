@@ -173,9 +173,10 @@ const TWO_WEEKS_MINUTES = 20_160;
 
 /**
  * The two-week release age (docs/design-docs/0032-dependency-updates.md): pnpm refuses younger
- * versions, and every Dependabot ecosystem waits as long.
+ * versions, every Dependabot ecosystem waits as long, and so does each `npm install` in the MCP
+ * image, which resolves its own dependencies.
  */
-export function checkReleaseAge(workspace, dependabot) {
+export function checkReleaseAge(workspace, dependabot, dockerfile) {
   const errors = [];
   const age = Number(/^minimumReleaseAge:\s*(\d+)\s*$/m.exec(workspace)?.[1] ?? 0);
   if (age < TWO_WEEKS_MINUTES) {
@@ -191,6 +192,16 @@ export function checkReleaseAge(workspace, dependabot) {
       errors.push(
         `.github/dependabot.yml: give "${ecosystem}" "cooldown:\n  default-days: 14" so its ` +
           `pull requests wait two weeks (docs/design-docs/0032-dependency-updates.md).`,
+      );
+    }
+  }
+  const commands = dockerfile.replace(/^\s*#.*\n/gm, '').replace(/\\\n/g, ' ');
+  for (const [command] of commands.matchAll(/\bnpm (?:install|i|add|ci)\b[^\n;&|]*/g)) {
+    const days = Number(/--min-release-age[= ](\d+)/.exec(command)?.[1] ?? 0);
+    if (days < 14) {
+      errors.push(
+        `deploy/mcp/Dockerfile: pass "--min-release-age=14" to "${command.trim()}" so the image ` +
+          `takes no younger version (docs/design-docs/0032-dependency-updates.md).`,
       );
     }
   }
