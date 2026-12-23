@@ -12,6 +12,9 @@ import { componentsFromManifest } from '../src/static.js';
 const SSR = resolve(import.meta.dirname, '../src/index.ts');
 
 const files: Record<string, string> = {
+  // Its own package, like an app: under @gyral/ssr's `sideEffects`, list.ts's bare import of
+  // card.ts is dropped.
+  'package.json': JSON.stringify({ name: 'vt-app', private: true, type: 'module' }),
   'src/main.ts': `globalThis.loadList = () => import('./list.js');`,
   'src/card.ts': `
     import { define, html } from '@gyral/core';

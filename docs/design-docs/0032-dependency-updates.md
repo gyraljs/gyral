@@ -126,3 +126,20 @@ one in Hono that concerns AWS Lambda only (fixed in 4.13.26, two weeks old on 20
   `light-dark()`, `text-wrap: balance` and custom states widely available, so 16 `@supports`
   guards in the examples fail the lint. Remove the guards with that update (gyral-m56.4).
 - **Majors, each a change of its own:** TypeScript 7 (gyral-k2r), Hono 5 and stylelint 18.
+
+## Addendum: Vite 8.4 (gyral-7ab, 2026-12-23)
+
+Vite moves from 8.3.8 to 8.4.2, held in the December update. New apps already install 8.4
+(`create-gyral` asks for `^8.3.2`), so the gate should run on it. The peer stays `^8.0.0`.
+
+- **Size:** Rolldown 1.4 adds 50 to 68 B gzip to four examples and takes about 100 B from
+  isomorphic. Four budgets rise by 0.1 KiB (owner's approval, 2026-12-23): invoker-commands,
+  no-js-first and register for all chunks, and register's initial chunk.
+- **Chunks:** Rolldown 1.4 can put shared code in a chunk of its own. That exposed an
+  `@gyral/ssr` test fixture that inherited the package's `sideEffects`: its bare import of a
+  component was dropped on 8.3 too, but the test passed because core shared that component's
+  chunk. The fixture is now a package of its own, like an app. Libraries that set the flag have
+  the same problem on either version, so
+  [component-libraries.md](../references/component-libraries.md) now covers it.
+- **Types:** Vite 8.4 types the `transform` hook's options as always passed. The compiler still
+  accepts their absence, as the types of 8.0 to 8.3 allow.

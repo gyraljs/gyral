@@ -2,7 +2,8 @@
 
 A package of Gyral components (a design system, a set of game widgets) shares the app's copy
 of `@gyral/core`: a stylesheet from `css` or a store from another copy doesn't work in the
-app's (consumer-setup.md "One copy of core"). Four rules keep it that way (ADR 0033).
+app's (consumer-setup.md "One copy of core"). Four rules keep it that way (ADR 0033), and a
+fifth keeps bundlers from dropping its components.
 
 ## `@gyral/core` is a peer
 
@@ -36,6 +37,18 @@ Publish ES modules with their `html` templates as they are. The app's build comp
 template it bundles, `node_modules` included, and its feature scan reads any installed package
 that lists `@gyral/core`, a peer included: dialogs, invoker commands and the other features a
 library uses stay in the app's bundle (consumer-setup.md "Template compiler").
+
+## List the modules that define components
+
+`define()` registers its element when its module runs. `"sideEffects": false` tells bundlers that
+running a module doesn't matter, so they drop one that is imported only for that
+(`import './card.js'`), and the element never exists. List those modules, or leave the field out:
+
+```json
+{ "sideEffects": ["./dist/components/*.js"] }
+```
+
+This covers the library's own imports and the app's (`import '@acme/ui/card.js'`).
 
 ## Test against the range
 

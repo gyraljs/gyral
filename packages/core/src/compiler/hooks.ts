@@ -46,7 +46,8 @@ export interface CompilerSettings {
 }
 
 type TransformContext = ThisParameterType<HookFn<'transform'>>;
-type TransformOptions = Parameters<HookFn<'transform'>>[2];
+/** Vite 8.4 types the options as always passed; 8.0 to 8.3 as optional (the peer is ^8.0.0). */
+type TransformOptions = Parameters<HookFn<'transform'>>[2] | undefined;
 /** What `compile` returns: the rewritten module, or null when nothing changed. */
 type Transformed = { readonly code: string; readonly map: SourceMap | null } | null;
 
@@ -255,7 +256,7 @@ export function createCompiler(settings: CompilerSettings): CompilerHooks {
       return features.load(id);
     },
 
-    async transform(code, id, opts) {
+    async transform(code, id, opts: TransformOptions) {
       const client = opts?.ssr !== true && this.environment.config.consumer === 'client';
       const imports = client
         ? await features.inject(code, id, {
