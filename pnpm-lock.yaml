@@ -424,8 +424,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ssr
       hono:
-        specifier: 4.13.24
-        version: 4.13.24
+        specifier: 5.0.2
+        version: 5.0.2
     devDependencies:
       '@gyral/testing':
         specifier: workspace:*
@@ -456,8 +456,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ssr
       hono:
-        specifier: 4.13.24
-        version: 4.13.24
+        specifier: 5.0.2
+        version: 5.0.2
       valibot:
         specifier: 1.6.0
         version: 1.6.0(typescript@6.0.3)
@@ -481,8 +481,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ssr
       hono:
-        specifier: 4.13.24
-        version: 4.13.24
+        specifier: 5.0.2
+        version: 5.0.2
       valibot:
         specifier: 1.6.0
         version: 1.6.0(typescript@6.0.3)
@@ -666,13 +666,13 @@ importers:
         version: link:../testing
       '@hono/node-server':
         specifier: 2.1.11
-        version: 2.1.11(hono@4.13.24)
+        version: 2.1.11(hono@5.0.2)
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
       hono:
-        specifier: 4.13.24
-        version: 4.13.24
+        specifier: 5.0.2
+        version: 5.0.2
       vite:
         specifier: 8.4.2
         version: 8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)
@@ -1996,6 +1996,10 @@ packages:
     resolution: {integrity: sha512-p981GJXImXdtToFBi2P9SiopUeDDqGiFYj/J29F0bNw9QiiTS/pyU5MwA2VhJCOdg0BD9rCamVrxVSv23PxPeg==}
     engines: {node: '>=16.9.0'}
 
+  hono@5.0.2:
+    resolution: {integrity: sha512-vaAqPgcBs82Oe037YZbFX8gzufCZ6iUQWuRRbAdOI1Gw2CWXaJ0Ytdi0BAFyiKfMn6t7HimkOWtpldE9ne547w==}
+    engines: {node: '>=22.12.0'}
+
   hookified@1.15.1:
     resolution: {integrity: sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==}
 
@@ -3276,6 +3280,10 @@ snapshots:
     dependencies:
       hono: 4.13.24
 
+  '@hono/node-server@2.1.11(hono@5.0.2)':
+    dependencies:
+      hono: 5.0.2
+
   '@humanfs/core@0.19.2':
     dependencies:
       '@humanfs/types': 0.15.0
@@ -4223,6 +4231,8 @@ snapshots:
   highlight.js@10.7.3: {}
 
   hono@4.13.24: {}
+
+  hono@5.0.2: {}
 
   hookified@1.15.1: {}
 
